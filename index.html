@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d4a5c">
+<title>Pointage topo SNTP</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:#eef3f4;--card:#fff;--ink:#10252c;--mut:#526a72;--line:#d0dcdf;--brand:#0d4a5c;--soft:#dcebef;--link:#0d5d75;--P:#23804a;--A:#c02f2a;--I:#2468c4;--R:#68757a}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1a1f;--card:#12272e;--ink:#e5eff1;--mut:#9bb1b8;--line:#28434c;--brand:#0b3b4a;--soft:#1b3943;--link:#86cfe4}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{background:var(--brand);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:5}
+.hd{max-width:760px;margin:auto}
+header h1{margin:0 0 8px;font-size:18px}
+.dn{display:flex;gap:8px;align-items:center}
+.dn button{background:rgba(255,255,255,.16);color:#fff;border:0;width:48px;font-size:22px;flex:none}
+.dn label{flex:1;position:relative;text-align:center;font-weight:700;font-size:17px;background:rgba(255,255,255,.1);border-radius:10px;min-height:44px;display:grid;place-items:center}
+.dn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0}
+main{padding:12px;max-width:760px;margin:auto}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px;cursor:pointer}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #f0a020;outline-offset:1px}
+input:not([type=file]),select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px}
+.big{width:100%;background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700;min-height:54px;font-size:17px}
+.two{display:flex;gap:8px;margin:0 0 12px}.two>*{flex:1}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+section>.h{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--soft)}
+h2{margin:0;font-size:17px;flex:1}
+.cnt{font-weight:700;font-size:15px;white-space:nowrap}
+.cnt.over{color:var(--A)}
+@media(prefers-color-scheme:dark){.cnt.over{color:#ff9a94}}
+.h button{font-size:14px;min-height:40px;padding:6px 10px}
+.pad{padding:12px}
+.p{display:flex;align-items:center;gap:6px;padding:7px 8px 7px 12px;border-top:1px solid var(--line)}
+.nm{flex:1;text-align:left;border:0;background:none;padding:2px 0;line-height:1.25}
+.nm b{display:block;overflow-wrap:anywhere}.nm span{font-size:13px;color:var(--mut);overflow-wrap:anywhere}
+.s{width:44px;padding:0;font-weight:700;flex:none;color:var(--mut)}
+.on.P,.k.P{background:var(--P)}.on.A,.k.A{background:var(--A)}.on.I,.k.I{background:var(--I)}.on.R,.k.R{background:var(--R)}
+.on.P,.on.A,.on.I,.on.R{color:#fff;border-color:transparent}
+.ed{padding:4px 12px 14px;border-top:1px dashed var(--line);display:grid;gap:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;padding:6px 4px;font-size:15px}
+.seg .on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:0 2px 12px;color:var(--mut)}
+.k{display:inline-block;width:20px;height:20px;border-radius:5px;color:#fff;text-align:center;font-weight:700;font-size:13px;line-height:20px;margin-right:5px}
+.note{font-size:14px;color:var(--mut);margin:0 2px 12px}
+.warn{border:1px solid var(--A);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 4px;border-top:1px solid var(--line);text-align:center}
+th{font-size:13px;color:var(--mut)}
+.rc td:first-child,.rc th:first-child{text-align:left;padding-left:12px}
+.rc tr:last-child td{font-weight:700;background:var(--soft)}
+.cal{overflow-x:auto}.cal table{width:max-content;border-collapse:separate;border-spacing:0}
+.cal th,.cal td{width:32px;min-width:32px;height:36px;padding:1px;border-top:1px solid var(--line)}
+.cal .f{background:var(--soft)}
+.cal .n{position:sticky;left:0;background:var(--card);width:104px;min-width:104px;max-width:104px;text-align:left;padding-left:10px;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.cal td button{width:30px;height:34px;min-height:0;padding:0;border:0;border-radius:6px;background:none;font-weight:700;font-size:14px}
+.cal td button.on{color:#fff}
+.lb{font-size:14px;color:var(--mut);display:block}
+.lnk{color:var(--link);border-color:transparent;background:none;font-weight:600}
+.red{color:var(--A)}
+@media(prefers-color-scheme:dark){.red{color:#ff9a94}}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--brand);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:0;border-radius:0;background:none;color:#c3dde4;min-height:60px}
+nav .on{color:#fff;font-weight:700;box-shadow:inset 0 4px 0 #f0a020}
+#t{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));max-width:500px;margin:auto;background:#10252c;color:#fff;border:1px solid #48656e;border-radius:12px;padding:8px 8px 8px 16px;display:none;align-items:center;gap:10px;z-index:9}
+#t.on{display:flex}#t span{flex:1}#t button{background:none;border:0;color:#ffcf70;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="hd"><h1>Pointage brigades topo</h1><div class="dn" id="dn"></div></div></header>
+<main id="m"></main>
+<nav id="nav"></nav>
+<div id="t" role="status"><span></span><button data-a="undo">Annuler</button></div>
+<script>
+'use strict';
+const VER='v1',K='sntp-pointage-topo';
+const MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const JR=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],JL=['D','L','M','M','J','V','S'];
+const ST={P:'Présent',A:'Absent',I:'Intempérie',R:'Récup'},MAT=['GPS','Station','Niveau'];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const ut=d=>new Date(d+'T00:00:00Z');
+const addD=(d,k)=>new Date(ut(d).getTime()+k*864e5).toISOString().slice(0,10);
+const wd=d=>ut(d).getUTCDay();
+const nd=ym=>new Date(Date.UTC(+ym.slice(0,4),+ym.slice(5,7),0)).getUTCDate();
+const daysOf=ym=>Array.from({length:nd(ym)},(_,i)=>ym+'-'+pad(i+1));
+const mTitle=ym=>MOIS[+ym.slice(5,7)-1]+' '+ym.slice(0,4);
+const fr=d=>d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(0,4);
+const cl=c=>{let s='';while(c>0){const m=(c-1)%26;s=String.fromCharCode(65+m)+s;c=Math.floor((c-1)/26)}return s};
+const uid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+function seed(){
+  const g=(id,n,q,l)=>({id,n,q,l});
+  const G=[
+    g('su','SETO Suivi',3,[['Réda','Station'],['Ahmed','Station'],['Ismaïl','Station'],['Abdelkader','Station']]),
+    g('et','SETO Étude',3,[['Smati','GPS'],['Amine','Station'],['Haroune','Station'],['Kader','Niveau']]),
+    g('sa','SETA',3,[['Benabbour',''],['Bouzourane',''],['Amine','']]),
+    g('mo','BET Mouloud',4,[['Mouloud',''],['Houssam',''],['Boubaker',''],['Saïd',''],['Sami','']]),
+    g('wa','BET Wahab',3,[['Wahab','Station'],['Abderrazak','GPS'],['Oussama','Station'],['Ouanour','Station']])];
+  const pe=[];G.forEach(x=>x.l.forEach((p,i)=>pe.push({id:x.id+i,g:x.id,n:p[0],mat:p[1],from:'',to:''})));
+  return {v:1,start:today(),bk:'',projet:'Bouchegouf – Souk-Ahras',gr:G.map(x=>({id:x.id,n:x.n,q:x.q})),pe,days:{}};
+}
+const valid=o=>o&&Array.isArray(o.gr)&&Array.isArray(o.pe)&&o.days&&typeof o.days==='object'&&!Array.isArray(o.days);
+let db,ok=true;
+try{const r=localStorage.getItem(K);db=r?JSON.parse(r):null}catch(e){db=null}
+if(!valid(db))db=seed();
+let tab='day',date=today(),ym=date.slice(0,7),open='',prev=null,tt,seen=today();
+function save(){try{localStorage.setItem(K,JSON.stringify(db));ok=true}catch(e){ok=false}}
+function change(msg,fn){prev=JSON.stringify(db);fn();save();render();if(msg)toast(msg,true)}
+function toast(m,u){const t=document.getElementById('t');t.firstElementChild.textContent=m;t.lastElementChild.style.display=u?'':'none';t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),5000)}
+
+const rec=(p,d)=>(db.days[d]||{})[p.id]||{};
+const code=(p,d)=>ST[rec(p,d).s]?rec(p,d).s:'';
+const active=(p,d)=>(!p.from||p.from<=d)&&(!p.to||d<=p.to);
+const onDay=(g,d)=>db.pe.filter(p=>p.g===g.id&&(active(p,d)||code(p,d)));
+/* matériel du jour, sinon le dernier matériel utilisé avant ce jour, sinon celui par défaut */
+function matOf(p,d){
+  const r=rec(p,d);if(r.m)return r.m;
+  let b='';for(const k in db.days)if(k<d&&k>b&&(db.days[k][p.id]||{}).m)b=k;
+  return b?db.days[b][p.id].m:p.mat;
+}
+function put(p,d,o){
+  const D=db.days[d]=db.days[d]||{},r=Object.assign({},D[p.id],o);
+  if(r.s&&!r.m){const m=matOf(p,d);if(m)r.m=m}
+  Object.keys(r).forEach(k=>{if(!r[k])delete r[k]});
+  if(Object.keys(r).length)D[p.id]=r;else delete D[p.id];
+  if(!Object.keys(D).length)delete db.days[d];
+}
+const inMonth=(g,y)=>{const D=daysOf(y);return db.pe.filter(p=>p.g===g.id&&D.some(d=>active(p,d)||code(p,d)))};
+function stat(l,y){
+  const o={P:0,A:0,I:0,R:0,GPS:0,Station:0,Niveau:0,x:0};
+  l.forEach(p=>daysOf(y).forEach(d=>{const c=code(p,d);if(!c)return;o[c]++;if(c==='P'){const m=rec(p,d).m;if(m in o)o[m]++;else o.x++}}));
+  return o;
+}
+function missing(y){
+  const ks=Object.keys(db.days).sort(),s=ks[0]&&ks[0]<db.start?ks[0]:db.start;
+  return daysOf(y).filter(d=>d>=s&&d<=today()&&wd(d)!==5&&db.pe.some(p=>active(p,d)&&!code(p,d)));
+}
+
+function vDay(){
+  let h='';
+  if(!ok)h+='<div class="warn"><b>Enregistrement impossible sur ce téléphone.</b> Quittez la navigation privée.</div>';
+  if(wd(date)===5)h+='<p class="note"><b>Vendredi</b> : jour de repos. Pointez seulement ceux qui ont travaillé.</p>';
+  if(date>today())h+='<div class="warn">Attention, cette date n\'est pas encore arrivée.</div>';
+  h+='<div class="lg">'+Object.keys(ST).map(s=>'<span><i class="k '+s+'" style="font-style:normal">'+s+'</i>'+ST[s]+'</span>').join('')+'</div>';
+  h+='<div class="two"><button data-a="allP">Tous présents</button><button data-a="allI">Intempérie pour tous</button></div>';
+  db.gr.forEach(g=>{
+    const l=onDay(g,date),n=l.filter(p=>code(p,date)==='P').length;
+    h+='<section><div class="h"><h2>'+esc(g.n)+'</h2><span class="cnt'+(n>g.q?' over':'')+'">'+n+' / '+g.q+' brigades</span><button data-a="grpP" data-i="'+esc(g.id)+'">Tous P</button></div>';
+    l.forEach(p=>{
+      const c=code(p,date),m=matOf(p,date),nt=rec(p,date).n;
+      h+='<div class="p"><button class="nm" data-a="open" data-i="'+esc(p.id)+'" aria-expanded="'+(open===p.id)+'"><b>'+esc(p.n)+'</b><span>'+esc(m||'Matériel ?')+(nt?' · '+esc(nt):'')+' ▾</span></button>'+
+      Object.keys(ST).map(s=>'<button class="s '+s+(c===s?' on':'')+'" data-a="st" data-i="'+esc(p.id)+'" data-v="'+s+'" aria-pressed="'+(c===s)+'" aria-label="'+esc(p.n)+' '+ST[s]+'">'+s+'</button>').join('')+'</div>';
+      if(open===p.id)h+='<div class="ed"><div class="seg">'+MAT.map(x=>'<button class="'+(m===x?'on':'')+'" data-a="mat" data-i="'+esc(p.id)+'" data-v="'+x+'">'+x+'</button>').join('')+'</div><label class="lb">PK ou remarque du jour<input id="nt" data-c="note" data-i="'+esc(p.id)+'" value="'+esc(nt)+'" placeholder="ex. PK 80+100"></label></div>';
+    });
+    if(!l.length)h+='<div class="pad note">Aucune personne.</div>';
+    h+='</section>';
+  });
+  return h+'<p class="note">Appuyez sur un nom pour changer le matériel ou ajouter un PK. Pour ajouter ou remplacer une personne : onglet Équipes.</p>';
+}
+function vMonth(){
+  const D=daysOf(ym),mi=missing(ym),T=stat(db.pe,ym);
+  let h='<button class="big" data-a="xls">Télécharger le tableau Excel</button><div class="two" style="margin-top:8px"><button data-a="share">Envoyer (WhatsApp, e-mail…)</button></div>';
+  if(mi.length)h+='<div class="warn"><b>Pointage incomplet :</b> '+mi.map(d=>'<button class="lnk" data-a="go" data-v="'+d+'">'+d.slice(8)+'/'+d.slice(5,7)+'</button>').join(' ')+'</div>';
+  h+='<section><div class="h"><h2>Récapitulatif (jours)</h2></div><table class="rc"><tr><th>Sous-traitant</th><th>Prés.</th><th>Abs.</th><th>Intemp.</th><th>Récup</th></tr>';
+  const row=(n,o)=>'<tr><td>'+esc(n)+'</td><td>'+o.P+'</td><td>'+o.A+'</td><td>'+o.I+'</td><td>'+o.R+'</td></tr>';
+  db.gr.forEach(g=>h+=row(g.n,stat(inMonth(g,ym),ym)));
+  h+=row('Total',T)+'</table></section><p class="note">Pour corriger un jour, appuyez sur sa case : P, A, I, R, puis vide.</p>';
+  db.gr.forEach(g=>{
+    const l=inMonth(g,ym);if(!l.length)return;
+    h+='<section><div class="h"><h2>'+esc(g.n)+'</h2></div><div class="cal" data-g="'+esc(g.id)+'"><table><tr><th class="n">Nom</th>'+D.map((d,i)=>'<th class="'+(wd(d)===5?'f':'')+'">'+(i+1)+'<br>'+JL[wd(d)]+'</th>').join('')+'</tr>'+
+    l.map(p=>'<tr><td class="n">'+esc(p.n)+'</td>'+D.map(d=>{const c=code(p,d);return '<td class="'+(wd(d)===5?'f':'')+'"><button class="'+(c?'on '+c:'')+'" data-a="cyc" data-i="'+esc(p.id)+'" data-v="'+d+'" aria-label="'+esc(p.n)+' '+fr(d)+' '+(ST[c]||'vide')+'">'+(c||'·')+'</button></td>'}).join('')+'</tr>').join('')+'</table></div></section>';
+  });
+  return h;
+}
+function vTeam(){
+  let h='';
+  db.gr.forEach(g=>{
+    const l=db.pe.filter(p=>p.g===g.id);
+    h+='<section><div class="h"><h2>'+esc(g.n)+'</h2><button data-a="open" data-i="g'+esc(g.id)+'">Modifier</button></div>';
+    if(open==='g'+g.id)h+='<div class="ed" style="padding-top:12px;border:0"><label class="lb">Nom du sous-traitant<input id="gn" data-c="gn" data-i="'+esc(g.id)+'" value="'+esc(g.n)+'"></label><label class="lb">Nombre de brigades prévues<input id="gq" type="number" inputmode="numeric" min="0" max="99" data-c="gq" data-i="'+esc(g.id)+'" value="'+esc(g.q)+'"></label>'+(l.length?'':'<button class="red" data-a="delg" data-i="'+esc(g.id)+'">Supprimer ce sous-traitant</button>')+'</div>';
+    l.forEach(p=>{
+      h+='<div class="p"><button class="nm" data-a="open" data-i="'+esc(p.id)+'"><b>'+esc(p.n)+' ▾</b><span>'+(p.to?'Parti, dernier jour : '+fr(p.to):p.from?'Depuis le '+fr(p.from):'')+'</span></button></div>';
+      if(open===p.id){
+        h+='<div class="ed"><label class="lb">Nom<input id="pn" data-c="pn" data-i="'+esc(p.id)+'" value="'+esc(p.n)+'"></label>';
+        if(p.to)h+='<button data-a="back" data-i="'+esc(p.id)+'">Il est revenu</button>';
+        else h+='<label class="lb">Remplacé par (à partir du '+fr(date)+')<input id="rp" placeholder="Nom du remplaçant"></label><button data-a="repl" data-i="'+esc(p.id)+'">Remplacer</button><button class="red" data-a="gone" data-i="'+esc(p.id)+'">Il ne travaille plus à partir du '+fr(date)+'</button>';
+        h+='</div>';
+      }
+    });
+    h+='<form class="two pad" data-f="addp" data-i="'+esc(g.id)+'" style="margin:0;border-top:1px solid var(--line)"><input id="a'+esc(g.id)+'" placeholder="Nouveau topographe" aria-label="Nouveau topographe"><button style="flex:none">Ajouter</button></form></section>';
+  });
+  h+='<section><div class="h"><h2>Nouveau sous-traitant</h2></div><form class="two pad" data-f="addg" style="margin:0"><input id="ag" placeholder="ex. BET Untel" aria-label="Nom du sous-traitant"><button style="flex:none">Ajouter</button></form></section>';
+  h+='<section><div class="h"><h2>Projet et sauvegarde</h2></div><div class="pad" style="display:grid;gap:10px"><label class="lb">Projet (écrit dans le tableau Excel)<input id="pj" data-c="pj" value="'+esc(db.projet)+'"></label><p class="note" style="margin:0">Le pointage reste dans ce téléphone. Faites une sauvegarde chaque semaine. Dernière : '+(db.bk?fr(db.bk):'jamais')+'.</p><button data-a="bk">Sauvegarder</button><label class="lb">Restaurer une sauvegarde (remplace tout le pointage actuel)<input type="file" id="fl" accept=".json,application/json" style="margin-top:6px;width:100%"></label></div></section>';
+  return h+'<p class="note">Version '+VER+'</p>';
+}
+function render(){
+  const M=tab==='month';
+  document.getElementById('dn').innerHTML='<button data-a="nav" data-v="-1" aria-label="Précédent">‹</button><label><span>'+(M?mTitle(ym):JR[wd(date)]+' '+fr(date)+(date===today()?' (auj.)':''))+'</span>'+(M?'':'<input type="date" id="dt" value="'+date+'" aria-label="Choisir la date">')+'</label><button data-a="nav" data-v="1" aria-label="Suivant">›</button>';
+  const sc={};document.querySelectorAll('.cal').forEach(e=>sc[e.dataset.g]=e.scrollLeft);
+  document.getElementById('m').innerHTML=tab==='day'?vDay():M?vMonth():vTeam();
+  document.querySelectorAll('.cal').forEach(e=>{if(e.dataset.g in sc)e.scrollLeft=sc[e.dataset.g];else if(ym===today().slice(0,7))e.scrollLeft=Math.max(0,(+today().slice(8)-5)*32)});
+  document.getElementById('nav').innerHTML=[['day','Jour'],['month','Mois'],['team','Équipes']].map(x=>'<button class="'+(tab===x[0]?'on':'')+'" data-a="tab" data-v="'+x[0]+'">'+x[1]+'</button>').join('');
+}
+
+/* ---------- Excel ---------- */
+const CRCT=(function(){const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipStore(files){
+  const te=new TextEncoder(),parts=[],cd=[];let off=0;
+  files.forEach(f=>{
+    const nb=te.encode(f.name),data=f.data,crc=crc32(data);
+    const lh=new Uint8Array(30+nb.length),v=new DataView(lh.buffer);
+    v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x0800,true);v.setUint16(8,0,true);v.setUint16(10,0,true);v.setUint16(12,0x21,true);
+    v.setUint32(14,crc,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,nb.length,true);v.setUint16(28,0,true);
+    lh.set(nb,30);
+    const ch=new Uint8Array(46+nb.length),w=new DataView(ch.buffer);
+    w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,0x0800,true);w.setUint16(10,0,true);w.setUint16(12,0,true);w.setUint16(14,0x21,true);
+    w.setUint32(16,crc,true);w.setUint32(20,data.length,true);w.setUint32(24,data.length,true);w.setUint16(28,nb.length,true);
+    w.setUint16(30,0,true);w.setUint16(32,0,true);w.setUint16(34,0,true);w.setUint16(36,0,true);w.setUint32(38,0,true);w.setUint32(42,off,true);
+    ch.set(nb,46);
+    parts.push(lh,data);cd.push(ch);off+=lh.length+data.length;
+  });
+  let cds=0;cd.forEach(c=>cds+=c.length);
+  const end=new Uint8Array(22),e=new DataView(end.buffer);
+  e.setUint32(0,0x06054b50,true);e.setUint16(4,0,true);e.setUint16(6,0,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cds,true);e.setUint32(16,off,true);e.setUint16(20,0,true);
+  const all=parts.concat(cd,[end]);let tot=0;all.forEach(p=>tot+=p.length);
+  const out=new Uint8Array(tot);let o=0;all.forEach(p=>{out.set(p,o);o+=p.length});
+  return out;
+}
+function XL(){
+  const fonts=['<font><sz val="11"/><name val="Calibri"/></font>'];
+  const fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>'];
+  const borders=['<border><left/><right/><top/><bottom/><diagonal/></border>'];
+  const xfs=['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'];
+  const cache={},sst=[],sidx={},sheets=[],dxfs=[];
+  const ix=(a,v)=>{let i=a.indexOf(v);if(i<0){a.push(v);i=a.length-1}return i};
+  const esx=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
+  function st(o){
+    o=o||{};const k=JSON.stringify(o);if(cache[k]!=null)return cache[k];
+    const f='<font>'+(o.b?'<b/>':'')+(o.i?'<i/>':'')+'<sz val="'+(o.sz||11)+'"/>'+(o.col?'<color rgb="FF'+o.col+'"/>':'')+'<name val="Calibri"/></font>';
+    const fi=o.bg?'<fill><patternFill patternType="solid"><fgColor rgb="FF'+o.bg+'"/><bgColor indexed="64"/></patternFill></fill>':null;
+    const side=s=>o.bd?'<'+s+' style="thin"><color rgb="FF7F7F7F"/></'+s+'>':(o.bb&&s==='bottom')?'<bottom style="medium"><color rgb="FFC00000"/></bottom>':'<'+s+'/>';
+    const bd='<border>'+side('left')+side('right')+side('top')+side('bottom')+'<diagonal/></border>';
+    const al='<alignment horizontal="'+(o.h||'general')+'" vertical="'+(o.v||'center')+'"'+(o.wrap?' wrapText="1"':'')+(o.rot?' textRotation="'+o.rot+'"':'')+'/>';
+    xfs.push('<xf numFmtId="0" fontId="'+ix(fonts,f)+'" fillId="'+(fi?ix(fills,fi):0)+'" borderId="'+ix(borders,bd)+'" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">'+al+'</xf>');
+    cache[k]=xfs.length-1;return cache[k];
+  }
+  function sheet(name){
+    const cells={},merges=[],cw={},rh={},dvs=[],cfs=[];let fz=null;
+    const S={
+      name:name,
+      set(r,c,v,s,f){cells[r+','+c]={r:r,c:c,v:v,s:s||0,f:f}},
+      merge(r1,c1,r2,c2,s){
+        merges.push(cl(c1)+r1+':'+cl(c2)+r2);
+        if(s!=null)for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++){const k=r+','+c;if(!cells[k])cells[k]={r:r,c:c,v:null,s:s};else cells[k].s=s}
+      },
+      validate(ref,list){dvs.push([ref,list])},
+      cf(ref,rules){cfs.push([ref,rules])},
+      width(c,w){cw[c]=w},height(r,h){rh[r]=h},freeze(r,c){fz=[r,c]},
+      xml(first){
+        const rows={};Object.keys(cells).forEach(k=>{const c=cells[k];(rows[c.r]=rows[c.r]||[]).push(c)});
+        let maxC=1,maxR=1;
+        const rs=Object.keys(rows).map(Number).sort((a,b)=>a-b).map(r=>{
+          const cs=rows[r].sort((a,b)=>a.c-b.c);
+          return '<row r="'+r+'"'+(rh[r]?' ht="'+rh[r]+'" customHeight="1"':'')+'>'+cs.map(c=>{
+            maxC=Math.max(maxC,c.c);maxR=Math.max(maxR,r);
+            const ref=cl(c.c)+r;
+            if(c.f!==undefined)return '<c r="'+ref+'" s="'+c.s+'"><f>'+esx(c.f)+'</f><v>'+c.v+'</v></c>';
+            if(typeof c.v==='number')return '<c r="'+ref+'" s="'+c.s+'"><v>'+c.v+'</v></c>';
+            if(c.v===null||c.v===undefined||c.v==='')return '<c r="'+ref+'" s="'+c.s+'"/>';
+            let i=sidx[c.v];if(i==null){i=sst.length;sst.push(c.v);sidx[c.v]=i}
+            return '<c r="'+ref+'" s="'+c.s+'" t="s"><v>'+i+'</v></c>';
+          }).join('')+'</row>';
+        });
+        let pri=0;
+        const cfx=()=>cfs.map(c=>'<conditionalFormatting sqref="'+c[0]+'">'+c[1].map(r=>{
+          const k=JSON.stringify(r);let i=dxfs.indexOf(k);if(i<0){dxfs.push(k);i=dxfs.length-1}
+          return '<cfRule type="cellIs" dxfId="'+i+'" priority="'+(++pri)+'" operator="equal"><formula>"'+esx(r.v)+'"</formula></cfRule>';
+        }).join('')+'</conditionalFormatting>').join('');
+        const dvx=()=>dvs.length?'<dataValidations count="'+dvs.length+'">'+dvs.map(d=>'<dataValidation type="list" allowBlank="1" showInputMessage="1" showErrorMessage="0" sqref="'+d[0]+'"><formula1>"'+esx(d[1])+'"</formula1></dataValidation>').join('')+'</dataValidations>':'';
+        const cols=Object.keys(cw).map(Number).sort((a,b)=>a-b).map(c=>'<col min="'+c+'" max="'+c+'" width="'+cw[c]+'" customWidth="1"/>').join('');
+        const pane=fz?'<pane xSplit="'+(fz[1]-1)+'" ySplit="'+(fz[0]-1)+'" topLeftCell="'+cl(fz[1])+fz[0]+'" activePane="bottomRight" state="frozen"/><selection pane="topRight"/><selection pane="bottomLeft"/><selection pane="bottomRight" activeCell="'+cl(fz[1])+fz[0]+'" sqref="'+cl(fz[1])+fz[0]+'"/>':'';
+        return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:'+cl(maxC)+maxR+'"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"'+(first?' tabSelected="1"':'')+'>'+pane+'</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>'+(cols?'<cols>'+cols+'</cols>':'')+'<sheetData>'+rs.join('')+'</sheetData>'+(merges.length?'<mergeCells count="'+merges.length+'">'+merges.map(m=>'<mergeCell ref="'+m+'"/>').join('')+'</mergeCells>':'')+cfx()+dvx()+'<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
+      }
+    };
+    sheets.push(S);return S;
+  }
+  function build(){
+    const te=new TextEncoder(),H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    const shx=sheets.map((s,i)=>s.xml(i===0));
+    const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main',RN='http://schemas.openxmlformats.org/officeDocument/2006/relationships',PR='http://schemas.openxmlformats.org/package/2006/relationships';
+    const sstx=H+'<sst xmlns="'+NS+'" count="'+sst.length+'" uniqueCount="'+sst.length+'">'+sst.map(s=>'<si><t xml:space="preserve">'+esx(s)+'</t></si>').join('')+'</sst>';
+    const styles=H+'<styleSheet xmlns="'+NS+'"><fonts count="'+fonts.length+'">'+fonts.join('')+'</fonts><fills count="'+fills.length+'">'+fills.join('')+'</fills><borders count="'+borders.length+'">'+borders.join('')+'</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="'+xfs.length+'">'+xfs.join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="'+dxfs.length+'">'+dxfs.map(k=>{const r=JSON.parse(k);return '<dxf>'+(r.f?'<font><b/><color rgb="FF'+r.f+'"/></font>':'')+'<fill><patternFill patternType="solid"><fgColor rgb="FF'+r.bg+'"/><bgColor rgb="FF'+r.bg+'"/></patternFill></fill></dxf>'}).join('')+'</dxfs></styleSheet>';
+    const n=sheets.length;
+    const ct=H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((s,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/></Types>';
+    const rels=H+'<Relationships xmlns="'+PR+'"><Relationship Id="rId1" Type="'+RN+'/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+    const wb=H+'<workbook xmlns="'+NS+'" xmlns:r="'+RN+'"><bookViews><workbookView/></bookViews><sheets>'+sheets.map((s,i)=>'<sheet name="'+esx(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>';
+    const wr=H+'<Relationships xmlns="'+PR+'">'+sheets.map((s,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+RN+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId'+(n+1)+'" Type="'+RN+'/styles" Target="styles.xml"/><Relationship Id="rId'+(n+2)+'" Type="'+RN+'/sharedStrings" Target="sharedStrings.xml"/></Relationships>';
+    const files=[
+      {name:'[Content_Types].xml',data:te.encode(ct)},
+      {name:'_rels/.rels',data:te.encode(rels)},
+      {name:'xl/workbook.xml',data:te.encode(wb)},
+      {name:'xl/_rels/workbook.xml.rels',data:te.encode(wr)},
+      {name:'xl/styles.xml',data:te.encode(styles)},
+      {name:'xl/sharedStrings.xml',data:te.encode(sstx)}
+    ].concat(shx.map((s,i)=>({name:'xl/worksheets/sheet'+(i+1)+'.xml',data:te.encode(s)})));
+    return zipStore(files);
+  }
+  return {st:st,sheet:sheet,build:build};
+}
+
+const COL={P:'C6E0B4',A:'FF7C80',I:'9BC2E6',R:'D9D9D9'};
+function buildXlsx(y){
+  const x=XL(),D=daysOf(y),n=D.length,used={};
+  const shName=s=>{let b=String(s).replace(/[\[\]:*?\/\\']/g,' ').trim().slice(0,26)||'Feuille',r=b,i=2;while(used[r.toLowerCase()])r=b+' '+i++;used[r.toLowerCase()]=1;return r};
+  const hd=(o)=>x.st(Object.assign({b:1,sz:10,bg:'0D4A5C',col:'FFFFFF',h:'center',bd:1,wrap:1},o));
+  const c0=x.st({sz:10,h:'center',bd:1}),cb=x.st({b:1,sz:11,h:'center',bd:1}),tot=x.st({b:1,sz:11,h:'center',bd:1,bg:'DCEBEF'}),totL=x.st({b:1,sz:11,bd:1,bg:'DCEBEF'}),nmS=x.st({b:1,sz:11,bd:1});
+  const top=(s,t,L)=>{
+    const a=x.st({b:1,sz:18,col:'0D4A5C',bb:1}),b=x.st({b:1,sz:14,h:'center'}),c=x.st({b:1,sz:12,col:'C00000',h:'center'});
+    s.set(1,1,'SNTP — Service topographie',a);s.merge(1,1,1,L,a);s.height(1,28);
+    s.set(2,1,t,b);s.merge(2,1,2,L,b);s.height(2,24);
+    s.set(3,1,'Mois de '+mTitle(y)+' — Projet : '+db.projet,c);s.merge(3,1,3,L,c);s.height(3,20);
+  };
+  const sign=(s,r,L,t)=>{const a=x.st({b:1,sz:11,h:'center'}),m=Math.floor(L/2);s.set(r,1,t,a);s.merge(r,1,r,m,a);s.set(r,m+1,'Visa SNTP',a);s.merge(r,m+1,r,L,a);s.height(r,20)};
+  const R=x.sheet(shName('Récapitulatif'));
+  const list=db.gr.map(g=>({g,l:inMonth(g,y)})).filter(o=>o.l.length);
+  top(R,'Récapitulatif du pointage des brigades topographiques',9);
+  ['Sous-traitant','Brigades prévues','Présence (jours)','Absence (jours)','Intempérie (jours)','Récup (jours)','dont GPS','dont Station','dont Niveau'].forEach((t,i)=>{R.set(5,i+1,t,hd());R.width(i+1,i?13:26)});R.height(5,34);
+  list.forEach((o,gi)=>{
+    const g=o.g,sn=shName(g.n),s=x.sheet(sn),CL=2+n,L=CL+7;
+    top(s,'Pointage mensuel — '+g.n+' ('+g.q+' brigades prévues)',L);
+    s.width(1,4);s.width(2,20);
+    s.set(5,1,'N°',hd());s.merge(5,1,6,1,hd());s.set(5,2,'Topographe',hd());s.merge(5,2,6,2,hd());
+    D.forEach((d,i)=>{const f=wd(d)===5,a=x.st({b:1,sz:9,h:'center',bd:1,bg:f?'A6A6A6':'DCEBEF'});s.set(5,3+i,i+1,a);s.set(6,3+i,JL[wd(d)],a);s.width(3+i,3.4)});
+    ['P','A','I','R','GPS','Stat.','Niv.'].forEach((t,i)=>{s.set(5,CL+1+i,t,hd({sz:9}));s.merge(5,CL+1+i,6,CL+1+i,hd({sz:9}));s.width(CL+1+i,5.5)});
+    let r=7;
+    o.l.forEach((p,k)=>{
+      const rg=cl(3)+r+':'+cl(CL)+r,q=stat([p],y);
+      s.height(r,22);s.set(r,1,k+1,c0);s.set(r,2,p.n,nmS);
+      D.forEach((d,i)=>s.set(r,3+i,code(p,d),x.st({b:1,sz:10,h:'center',bd:1,bg:wd(d)===5?'BFBFBF':undefined})));
+      ['P','A','I','R'].forEach((c,i)=>s.set(r,CL+1+i,q[c],cb,'COUNTIF('+rg+',"'+c+'")'));
+      MAT.forEach((m,i)=>s.set(r,CL+5+i,q[m],c0));
+      r++;
+    });
+    const e=r-1,T=stat(o.l,y);
+    s.height(r,22);s.set(r,1,'Présents par jour',totL);s.merge(r,1,r,2,totL);
+    D.forEach((d,i)=>{const c=cl(3+i);s.set(r,3+i,o.l.filter(p=>code(p,d)==='P').length,x.st({b:1,sz:10,h:'center',bd:1,bg:'DCEBEF'}),'COUNTIF('+c+'7:'+c+e+',"P")')});
+    ['P','A','I','R'].concat(MAT).forEach((c,i)=>{const w=cl(CL+1+i);s.set(r,CL+1+i,T[c],tot,'SUM('+w+'7:'+w+e+')')});
+    const rg=cl(3)+'7:'+cl(CL)+e;
+    s.validate(rg,'P,A,I,R');s.cf(rg,Object.keys(COL).map(c=>({v:c,bg:COL[c]})));s.freeze(7,3);
+    const sm=x.st({sz:10,i:1}),lg='P = Présent    A = Absent    I = Intempérie    R = Récup    Matériel : jours de présence avec chaque appareil';
+    s.set(r+2,1,lg,sm);s.merge(r+2,1,r+2,L,sm);
+    let q=r+3;
+    const nt=[];o.l.forEach(p=>D.forEach(d=>{const t=rec(p,d).n;if(t)nt.push([d,p.n+' : '+t])}));
+    nt.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+    if(nt.length){const h=x.st({b:1,sz:10,col:'C00000'});q++;s.set(q,1,'Remarques',h);s.merge(q,1,q,4,h);q++;nt.forEach(t=>{s.set(q,1,fr(t[0])+' — '+t[1],sm);s.merge(q,1,q,L,sm);q++})}
+    sign(s,q+1,L,'Visa '+g.n);
+    const rr=6+gi,Q="'"+sn+"'!";
+    R.height(rr,24);R.set(rr,1,g.n,nmS);R.set(rr,2,+g.q||0,c0);
+    ['P','A','I','R'].concat(MAT).forEach((c,i)=>R.set(rr,3+i,T[c],i<1?cb:c0,Q+cl(CL+1+i)+r));
+  });
+  const z=6+list.length,A=stat([].concat(...list.map(o=>o.l)),y);
+  R.height(z,24);R.set(z,1,'Total',totL);
+  [list.reduce((a,o)=>a+(+o.g.q||0),0)].concat(['P','A','I','R'].concat(MAT).map(c=>A[c])).forEach((v,i)=>{const c=cl(2+i);R.set(z,2+i,v,tot,list.length?'SUM('+c+'6:'+c+(z-1)+')':undefined)});
+  const sm=x.st({sz:10,i:1}),t='1 jour = 1 brigade présente pendant une journée. GPS, Station et Niveau : répartition des jours de présence.';
+  R.set(z+2,1,t,sm);R.merge(z+2,1,z+2,9,sm);
+  sign(R,z+4,9,'Établi par');
+  return x.build();
+}
+const XM='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+function dl(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+async function share(){
+  const name='pointage-topo-'+ym+'.xlsx',b=buildXlsx(ym);
+  try{const f=new File([b],name,{type:XM});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e.name==='AbortError')return}
+  dl(name,b,XM);toast('Partage impossible ici : fichier téléchargé');
+}
+
+/* ---------- Actions ---------- */
+const P=i=>db.pe.find(p=>p.id===i),G=i=>db.gr.find(g=>g.id===i);
+const fill=l=>l.forEach(p=>{if(active(p,date)&&!code(p,date))put(p,date,{s:'P'})});
+const ACT={
+  tab(v){tab=v;open='';render();scrollTo(0,0)},
+  nav(v){if(tab==='month'){const d=new Date(Date.UTC(+ym.slice(0,4),+ym.slice(5,7)-1+ +v,1));ym=d.toISOString().slice(0,7)}else{date=addD(date,+v);ym=date.slice(0,7)}render()},
+  go(v){date=v;tab='day';render();scrollTo(0,0)},
+  open(v,i){open=open===i?'':i;render()},
+  st(v,i){const p=P(i);change('',()=>put(p,date,{s:code(p,date)===v?'':v}))},
+  mat(v,i){change('',()=>put(P(i),date,{m:v}))},
+  allP(){change('Les cases vides sont mises en P',()=>fill(db.pe))},
+  grpP(v,i){change(G(i).n+' : cases vides en P',()=>fill(db.pe.filter(p=>p.g===i)))},
+  allI(){change('Intempérie pour tous, sauf A et R',()=>db.pe.forEach(p=>{const c=code(p,date);if(active(p,date)&&c!=='A'&&c!=='R')put(p,date,{s:'I'})}))},
+  cyc(v,i){const p=P(i),o=['','P','A','I','R'],c=o[(o.indexOf(code(p,v))+1)%5];change(p.n+' '+fr(v)+' : '+(ST[c]||'vide'),()=>put(p,v,{s:c}))},
+  undo(){if(prev){db=JSON.parse(prev);prev=null;save();render()}document.getElementById('t').classList.remove('on')},
+  xls(){dl('pointage-topo-'+ym+'.xlsx',buildXlsx(ym),XM);toast('Tableau téléchargé')},
+  share,
+  repl(v,i){const n=document.getElementById('rp').value.trim(),p=P(i);if(!n){toast('Écrivez le nom du remplaçant');return}
+    change(n+' remplace '+p.n,()=>{const q={id:uid(),g:p.g,n,mat:matOf(p,date),from:date,to:''};db.pe.splice(db.pe.indexOf(p)+1,0,q);leave(p);open=''})},
+  gone(v,i){const p=P(i);change(p.n+' retiré à partir du '+fr(date),()=>{leave(p);open=''})},
+  back(v,i){change('',()=>{P(i).to=''})},
+  delg(v,i){change('Sous-traitant supprimé',()=>{db.gr=db.gr.filter(g=>g.id!==i)})},
+  bk(){db.bk=today();save();dl('sauvegarde-pointage-'+today()+'.json',JSON.stringify(db),'application/json');render();toast('Sauvegarde téléchargée')}
+};
+/* départ : l'historique déjà pointé est gardé ; sans aucun pointage, la personne est supprimée */
+function leave(p){Object.keys(db.days).forEach(d=>{if(d>=date)delete db.days[d][p.id]});if(Object.keys(db.days).some(d=>db.days[d][p.id]))p.to=addD(date,-1);else db.pe=db.pe.filter(q=>q!==p)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&ACT[b.dataset.a])ACT[b.dataset.a](b.dataset.v,b.dataset.i)});
+document.addEventListener('change',e=>{
+  const t=e.target,v=(t.value||'').trim(),i=t.dataset.i;
+  if(t.id==='dt'){if(v){date=v;ym=v.slice(0,7)}render();return}
+  if(t.id==='fl'){const f=t.files[0];if(f)f.text().then(s=>{let o=null;try{o=JSON.parse(s)}catch(_){}if(!valid(o)){toast('Ce fichier n\'est pas une sauvegarde');return}change('Sauvegarde restaurée',()=>{db=o})});return}
+  /* pas de nouveau rendu ici : le bouton sur lequel on vient d'appuyer doit rester en place */
+  const set=()=>{prev=JSON.stringify(db)};
+  switch(t.dataset.c){
+    case 'note':set();put(P(i),date,{n:v});break;
+    case 'gn':if(v){set();G(i).n=v}break;
+    case 'gq':set();G(i).q=Math.max(0,Math.min(99,parseInt(v)||0));break;
+    case 'pn':if(v){set();P(i).n=v}break;
+    case 'pj':set();db.projet=v;break;
+    default:return}
+  save();toast('Enregistré');
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target,n=f.querySelector('input').value.trim();if(!n)return;
+  if(f.dataset.f==='addp')change(n+' ajouté',()=>db.pe.push({id:uid(),g:f.dataset.i,n,mat:'',from:date,to:''}));
+  else change(n+' ajouté',()=>db.gr.push({id:uid(),n,q:1}));
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==seen){if(date===seen){date=today();ym=date.slice(0,7)}seen=today();render()}});
+save();render();
+try{navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
